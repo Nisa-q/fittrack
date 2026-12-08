@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { Stack } from 'expo-router';
-import { Text } from 'react-native';
+import { Text, Platform } from 'react-native';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 
@@ -15,23 +16,61 @@ import {
 import { AuthProvider } from '../context/AuthContext';
 import { Yukleniyor } from '../components/UI';
 
+// Telefonda mevcut font dosyalarını kullanır
+let fonts = {
+  MarckScript_400Regular,
+  Andika_400Regular,
+  Andika_700Bold,
+};
+
+// Web üzerinde fontları yayınlanan adresten alır
+if (
+  Platform.OS === 'web' &&
+  typeof window !== 'undefined'
+) {
+
+  const base = window.location.pathname.startsWith('/fittrack')
+    ? '/fittrack'
+    : '';
+
+  const fontUrl =
+    window.location.origin + base + '/fonts';
+
+  fonts = {
+    MarckScript_400Regular:
+      `${fontUrl}/MarckScript_400Regular.ttf`,
+
+    Andika_400Regular:
+      `${fontUrl}/Andika_400Regular.ttf`,
+
+    Andika_700Bold:
+      `${fontUrl}/Andika_700Bold.ttf`,
+  };
+}
+
 export default function RootLayout() {
 
-  // Uygulamada kullanılan fontları yükler
-  const [loaded, error] = useFonts({
-    MarckScript_400Regular,
-    Andika_400Regular,
-    Andika_700Bold,
-  });
+  const [loaded, error] = useFonts(fonts);
 
-  if (error) {
+  // Font hatasının nedenini konsola yazar
+  useEffect(() => {
+
+    if (error) {
+      console.warn('Font yükleme hatası:', error);
+    }
+
+  }, [error]);
+
+  if (error && Platform.OS !== 'web') {
     return <Text>Fontlar yüklenemedi.</Text>;
   }
 
-  if (!loaded) {
+  // Fontlar yüklenirken bekleme ekranını gösterir
+  if (!loaded && !error) {
     return <Yukleniyor />;
   }
 
+  // Web üzerinde font hatası olsa bile uygulamayı açar
   return (
 
     <AuthProvider>
@@ -46,7 +85,6 @@ export default function RootLayout() {
 
         <Stack.Screen name="(main)" />
 
-        {/* İstatistik, sensör ve rekor ekranlarını açar */}
         <Stack.Screen name="(details)" />
 
       </Stack>
