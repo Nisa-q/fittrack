@@ -33,7 +33,11 @@
       "bundleIdentifier": "com.student.fittrack"
     },
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/fittrack"
     }
   }
 }
