@@ -1,0 +1,57 @@
+import { Stack } from 'expo-router';
+import { Text } from 'react-native';
+import { useFonts } from 'expo-font';
+import { StatusBar } from 'expo-status-bar';
+
+import {
+  MarckScript_400Regular,
+} from '@expo-google-fonts/marck-script';
+
+import {
+  Andika_400Regular,
+  Andika_700Bold,
+} from '@expo-google-fonts/andika';
+
+import { AuthProvider } from '../context/AuthContext';
+import { Yukleniyor } from '../components/UI';
+
+export default function RootLayout() {
+
+  // Uygulamada kullanılan fontları yükler
+  const [loaded, error] = useFonts({
+    MarckScript_400Regular,
+    Andika_400Regular,
+    Andika_700Bold,
+  });
+
+  if (error) {
+    return <Text>Fontlar yüklenemedi.</Text>;
+  }
+
+  if (!loaded) {
+    return <Yukleniyor />;
+  }
+
+  return (
+
+    <AuthProvider>
+
+      <StatusBar style="dark" />
+
+      <Stack screenOptions={{ headerShown: false }}>
+
+        <Stack.Screen name="index" />
+
+        <Stack.Screen name="(auth)" />
+
+        <Stack.Screen name="(main)" />
+
+        {/* İstatistik, sensör ve rekor ekranlarını açar */}
+        <Stack.Screen name="(details)" />
+
+      </Stack>
+
+    </AuthProvider>
+
+  );
+}
