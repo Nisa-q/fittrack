@@ -36,3 +36,7 @@ Telefonda Expo Go ile QR kodunu okutun. Web sürümünü açmak için terminalde
 Firebase projesinde Email/Password girişi ve Cloud Firestore etkin olmalıdır. Kullanıcı verileri UID bazlı güvenlik kurallarıyla ayrılır.
 
 GPS, adım sayar ve cihaz sensörleri donanım ve izinlere bağlıdır. Web sürümünde rota şematik olarak gösterilir; telefonun yerel bildirimleri ve adım sayar sensörü kullanılmaz. Kalori ve adım uzunluğu değerleri tahminidir.
+
+## Ekran Görüntüleri
+
+![FitTrack Uygulama Ekran Görüntüleri](./Hayrünnisa_Sümer_2310238026_Hafta12_Ekran_GORUNTULERI.png)
